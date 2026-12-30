@@ -1,0 +1,497 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ГлавПол Статистика продаж</title>
+<style>
+*{box-sizing:border-box}body{--paper:#fff;--bg:#f4f5f7;--fg:#1f2936;--ink:#172434;--dim:#647181;--line:#e6e9ed;--gold:#ffbd23;--green:#10785c;--red:#bd4339;--orange:#926000;--tint:#fff4d6;--graph:#344963;margin:0;font:14px/1.5 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}body.dark{color-scheme:dark;--paper:#202b39;--bg:#121c28;--fg:#f6f7fa;--ink:#f7f7f7;--dim:#afbdcc;--line:#334052;--tint:#443a24;--red:#ff9087;--green:#68d8ae;--orange:#ffc043;--graph:#9bb7da}
+button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 13px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,select:hover{border-color:#e4ac21}button:disabled{opacity:.5}button.gold,.gold{background:var(--gold);color:#231d10;border-color:transparent}svg{vertical-align:middle;flex-shrink:0}.logo{background:white url(data:image/webp;base64,UklGRl4UAABXRUJQVlA4IFIUAACQGgGdASoABcUCPpFIoUylpCOiIFFoWLASCWlu4XdhHvwp/fsnHAE76sP2P3QdqbzAP1V6QHmH/bH1Vf8r+zPuz9AD+u9Rr6DPlxezj+5/pGaqT53/zPbn/m/yd6Nz2S5qT1/4B/Y+uj7qvEX1Z+oc9LtEbPrV3lJP8HyDPSfYF/mvnG6T4hJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTIZsaEJMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZMhhcLcTeAxgM7wUefgLgWU51Z3PnROnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp02wKtyq+pT4jgV296LZ/zI8QrwoUKFChQoUKFChQoUKFChQoUKFChQoUKFChQoUFIG/nFRbGOTbtpNQt7se2GxCU2EMh6zWOJAcAvf3eRDh/lPTr7NHbt6Yxn3akof1egHqteCNDX646J06dOnTp06dOnTp06dOnTp06dOnTp06dEzSL0SAQDdmZbFK6qq1bS2DYsTi/Gt4BFvCI/xzzRBTE3H2WdCaQYC7wH1DfU+j4acpJceAT7hrC1YorEjkIECBAgQIECBAgQIECBAgQIECBAgQIECBAgPih8l+L2aI3uyg041UYrVEop6DOA7xFUfVZW+FfuEmuUJkOEnwS0GwUubp9cdE6dOnTp06dOnTp06dOnTp06dOnTp06dNwJGTmnAq7cjPZq1AEoqTt4fwZwZwZxrtWCxNclof1CvVtEoE0mAnOnTp06dOnTp06dOnTp06dOnTp06dOnSsSp8l+EN6HTBfdX1YT3AU7owyFOmZbODODONdobviLsiSZf+H2UF9BT1lNzEFidUioV4cOHDhw4cOHDhw4cOHDhw4cOHDhw4cOHDhui8cAG71YXFtPxBX4ONcQKZVw/FXjIbvSe5HWUkzDrhDXimKojdgaFt2nTuKdlgPdt0ThHYvk9cgHVL4RpC6mxhHKctLJkEzAkZQXgqznTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnVKJRfCqhIBeX7UVSZ+leFEVh48ePHjx48ePHjx48ePHjx48ePHjx48ePEEB75ZhYmZLQM/Fukz44cjY1Gy/1bbfpQ+Kfz+85++osdbybRqNGTGWAP3E+HUL9fsFH/4+IyghHv+6wrmAq3Tc1ilI96SSK8YkyVRKxiFqGTvCz4diLONH9Aond2xZEG/jYh/w0ck7kyZMmTJkyZMmTJkyZMmTJkyZMmTJkyZd/TLpYQ/0AFp3XTv+lfSWtm4We8G0cGKSpMhxzd78LNlHX4MoL71paZRACF/vKI5XeT74rDwHPM4qGjwCT04kcE2eqCRBVtXDZMy05evkJudmpBggIu7F57PCWixusQX9W9ej3DBd5A/nTp06dOnTp06dOnTp06dOnTp06dOnTptAZmJvAKPE4LZOgY1PUeMBMLR17ClyvB56ioJ6QAbEBRB0CCQDyLBtTUCHAC+wFnFgteVLgXUx6d6FAXj3A5HOIKr55gLYyR48ePHjx48ePHjx48ePHjx48ePHjx48ePIIaCxYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYsWLFixYpgAP7/4IIAAAAAAAACQjMZvWNtz7r/8gw553qsu7woC/9JRNo+5IAIzyT4+ERciqWRcZ70+bXf/ZST13sP/BosxAujoToTe+fHyz1PskbGYcgP34t36ed8Lhuakopi1v4/wQ9RWpgRbbISjmcRNXPWcDjPQZhQxhob/EvpjEVoEQkG2N+lVfaT/VQ3oihMYOR+dormlSCvNu4bBiSdGmSCdYuXH8AAT/CUA0AqNnxEqreKDXwLdVs2DhDN7z4QAPia/pX2/khnhWBTJQs38u692mzw366YEscz2z1r+ksmQ6U/MbIMRFrziNe3ia+KwWObv/HJOGE77peli3Jfbf28yoPyi1GDxFwNHRrRwPBPDs60DCe84AEnTw0D15InEr9QwT9APeoHyMgB1+Z/R2qCdqcMbzUFtVZzzHfVG7YmlmqdzCSQoELPNBjCnyPbw7aTdiYbQb5Yd0FsbikALNt3rTJkpIKDjSGF5syZJ7HCEY5uuJcuAjFBKUP5nMwyZOtToYcX9V5NqO8OrySxBPHJqFaYwKb/31T+VMZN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) center -14px/420px auto;width:151px;height:76px;border-radius:12px;margin:0 auto 20px}
+aside{position:fixed;inset:0 auto 0 0;width:225px;background:var(--paper);border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;overflow:auto;z-index:9}aside button{border:0;justify-content:flex-start;background:none;padding:13px 15px;gap:13px;color:var(--dim);margin-bottom:3px;white-space:nowrap}aside button:hover{background:var(--bg)}aside button.active{background:var(--tint);color:var(--ink);box-shadow:inset 4px 0 var(--gold)}.eyebrow{letter-spacing:1.55px;color:var(--dim);font-size:10px;font-weight:700;text-transform:uppercase;margin:16px 14px 10px}.push{margin-left:auto}main{margin-left:225px;padding:24px clamp(18px,2.4vw,48px) 60px;max-width:1860px}.row,header,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.15vw,36px);line-height:1.22;letter-spacing:-.9px}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}p,small,label,footer,.mut{color:var(--dim);font-size:13px}p{margin:6px 0 12px}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}label select,label input{color:var(--fg)}.filters{background:var(--paper);padding:12px 16px;border:1px solid var(--line);border-radius:15px;margin-bottom:18px}.filters select{padding:7px 10px;font-weight:600}.filters label{font-size:12px}.tag,.pill{display:inline-flex;align-items:center;gap:5px;border-radius:7px;font-size:12px;font-weight:650;padding:4px 8px;background:var(--tint);color:var(--orange)}.pill{background:var(--bg);color:var(--dim)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:17px}.duo{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:16px}.box{min-width:0;background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:17px;box-shadow:0 3px 6px #27364d03;margin-bottom:17px}.grid .box{margin:0;padding:17px}.num{font-size:clamp(23px,2.15vw,37px);letter-spacing:-1px;line-height:1.3;font-weight:700;margin:9px 0}.symbol{border-radius:11px;background:var(--bg);padding:8px;display:inline-flex}.hero{background:#1b2b40;color:white;border:0}.hero .symbol{background:#ffffff17;color:#ffc13e}.hero small{color:#c4cdd9}.hero .ok{color:#7ee2bd}.hero .bad{color:#ff9f91}.ok{color:var(--green)}.bad{color:var(--red)}.mid{color:var(--orange)}.bar{height:9px;background:var(--bg);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:var(--gold)}.bar.sub{height:5px;margin-top:4px}.sub i{background:var(--graph)}.line{display:grid;grid-template-columns:minmax(120px,37%) 1fr 44px;gap:12px;margin:17px 0;font-size:13px}.line b{text-align:right}.ring{width:142px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.ring>div{border-radius:50%;background:var(--paper);width:74%;height:74%;display:grid;place-content:center;text-align:center}.ring b{font-size:25px}.bullet{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.legend{flex:1;min-width:130px}.legend>div{padding:7px 0;display:flex;align-items:center;font-size:13px}.scroll{overflow:auto;max-height:68vh;margin:12px -5px 0}table{width:100%;border-spacing:0;text-align:right;font-size:13px;white-space:nowrap}td,th{background:var(--paper);padding:12px 11px;border-bottom:1px solid var(--line)}th{background:var(--bg);font-size:12px;color:var(--dim);position:sticky;top:0;z-index:2}th:first-child,td:first-child{position:sticky;left:0;text-align:left;z-index:1}th:first-child{z-index:3}tfoot td{font-weight:600;background:var(--bg)}tbody tr:hover td{background:var(--tint)}.link{border:0;background:none;color:inherit;padding:0;text-align:left}.link:hover{color:var(--orange)}.avatar{border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;background:var(--tint);font-size:12px;color:var(--orange)}.notice{padding:12px 16px;border-left:4px solid var(--gold);margin-bottom:17px;background:var(--paper);border-radius:8px}.login{margin:9vh auto;width:min(92vw,420px);padding:30px}.login input,.login select,.login button{width:100%;margin-bottom:14px}.login input[type=checkbox]{width:auto;margin:0}.login label{margin-bottom:10px}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:12;padding:13px 20px;background:#1a293c;color:white;border-radius:12px;max-width:92vw;box-shadow:0 4px 24px #0002}#msg:empty{display:none}summary{font-weight:bold}a{color:inherit}footer{margin-top:20px}.spacer{flex:1}.wide{width:100%}.wrap{white-space:normal;overflow-wrap:anywhere;min-width:200px;max-width:430px}.mini{font-size:12px;padding:7px 10px}
+@media(max-width:1180px){aside{width:192px;padding:15px 9px}main{margin-left:192px}.grid{gap:9px}.grid .box{padding:13px}.symbol{display:none}.duo{grid-template-columns:1fr 1fr}.ring{width:120px}.box{padding:15px}}
+@media(max-width:960px){aside{position:sticky;top:0;flex-direction:row;width:100%;padding:7px 10px;border-bottom:1px solid var(--line)}aside .eyebrow,.spacer{display:none}aside .logo{width:82px;height:40px;flex-shrink:0;margin:0 6px 0 0;background-size:216px auto;background-position:center -8px}aside button{padding:10px;font-size:13px;gap:7px;margin:0}main{margin:0;padding:17px}.grid{grid-template-columns:1fr 1fr}.symbol{display:inline-flex}.duo{grid-template-columns:1fr}.num{font-size:26px}header{margin-bottom:13px}}
+@media(max-width:580px){main{padding:12px}.symbol{display:none}.grid .box{padding:12px}.grid small{font-size:11px}.filters{padding:10px}.filters label{flex:1;min-width:125px}.filters select{width:100%}.box{padding:14px}.line{font-size:12px;grid-template-columns:115px 1fr 35px;gap:7px}td,th{font-size:12px;padding:10px 6px}td:first-child,th:first-child{max-width:120px;white-space:normal;min-width:100px}.avatar{display:none}.num{font-size:23px}header .push{margin-left:0}h2{font-size:16px}.ring{width:112px}button,select{font-size:13px}.login{margin:4vh auto;padding:20px}}
+body.dark .logo{filter:url("#gpNight")} .login .appearance{display:flex;justify-content:flex-end}.login .appearance button{width:auto;margin:0;padding:6px 9px;font-size:12px}</style><script src="./config.js"></script></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gpNight" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.5912436 0 -0.8745098 0 1.5912436 -0.8600054 0 -0.5372549 0 1.5658877 -1.5454472 0 0.2235294 0 1.5454472 0 0 0 1 0"/></filter></defs></svg><div id="root"></div><div id="msg" role="status"></div>
+<script>
+const shops=['Герц','Бекетова','Жар-птица','Литвинова','Автомолл','Моторный','Базарная','Дзержинск'];
+const cats=['Линолеум','Ламинат','Винил замковый','Винил клеевой','Паркет','Ковролин','Винил уточнить','Плинтус','Подложка','Клей','Герметик','Набор','Обводы','Пороги','Сварка','Скотч','Шпатель','Дюбель','Фурнитура','Прочее'];
+const rules=[[0,7,15],[1,7,12],['Винил',7,12],[1,8,12],[0,9,10],[3,9,8],[1,10,5],[1,11,4],['Покрытия',12,3],['Покрытия',13,6],[14,15,2],[0,14,5],[9,16,3],[7,17,3]].map(([a,b,w])=>[cats[a]||a,cats[b],w]);
+function guess_(s){
+ let patterns=[[/угол|заглуш|соединит|розетт|клипс/i,18],[/обвод/i,12],[/дюбел|гвоздь/i,17],[/набор для уклад|подбойка|клинья/i,11],[/скотч|лента кле/i,15],[/сварк/i,14],[/герметик/i,10],[/шпател/i,16],[/подложк/i,8],[/порог/i,13],[/плинтус/i,7],[/клей\b|клей |клей$/i,9],[/винил|spc|плитка пвх|lvt/i,/замков|spc|click/i.test(s)?2:/клеев|dryback/i.test(s)?3:6],[/ламинат/i,1],[/линолеум/i,0],[/паркет/i,4],[/ковролин/i,5]];
+ return cats[(patterns.find(x=>x[0].test(s))||[0,19])[1]]
+}
+function check_(x,s){if(!x)throw Error(s)}
+function parse_(rows,month){
+ let item='',person='',lines=[],unknown=0,seen=new Set()
+ for(let [t,q,m] of rows){
+ t=String(t||'').trim();if(!t)continue
+ if(/Заказ покупателя/i.test(t)){
+ let z=t.match(/Заказ покупателя\s+(.+?)\s+от\s+(\d\d)\.(\d\d)\.(\d{4})/i)
+ check_(z&&z[4]+'-'+z[3]===month,'Неверный месяц или формат даты в '+t)
+ check_(item&&q!=null&&m!=null&&isFinite(+q)&&isFinite(+m),'Проверьте количество и сумму '+t)
+ if(!person)unknown++
+ seen.add(z[1]);lines.push([z[1],t.slice(t.indexOf(z[2]+'.'+z[3]+'.'+z[4])),person||'Без продавца',item,+q,+m])
+ }else if(/^[А-ЯЁ][а-яё-]+(\s+[А-ЯЁ][а-яё-]+){1,3}$/.test(t)&&item)person=t
+ else{item=t;person=''}
+ }
+ check_(lines.length,'Заказы не найдены');return {lines,unknown,n:seen.size}
+}
+function key_(r){return JSON.stringify([r[0],r[2],r[3]])}
+function merge_(old,fresh,replace){
+ let groups=new Map(),add=0,change=0,keep=[],changed=[]
+ for(let a of fresh){let k=key_(a);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)}
+ let before=new Map()
+ for(let a of old){let k=key_(a);if(!before.has(k))before.set(k,[]);before.get(k).push(a)}
+ for(let [k,a] of before){if(!groups.has(k)){keep.push(...a);continue}
+ if(JSON.stringify(a)!==JSON.stringify(groups.get(k))){change++;changed.push([a,groups.get(k)])}}
+ for(let k of groups.keys())if(!before.has(k))add++
+ return {lines:replace?fresh:fresh.concat(keep),add,change,changed,retained:keep.length}
+}
+function mapping_(c,m){let map=new Map();c.staff.slice().sort((a,b)=>a[1].localeCompare(b[1])).forEach(([p,d,s])=>{if(d<=m)map.set(p,s)});return map}
+function sum_(a,f){return a.reduce((s,x,i)=>s+f(x,i),0)}
+function avg_(a){let b=a.filter(x=>x!=null);return b.length?sum_(b,x=>x)/b.length:null}
+function record_(p,s,rr){return {p,s,n:0,base:0,dop:0,both:0,only:0,qty:0,sales:0,extra:0,mix:[0,0,0,0,0],count:cats.map(()=>0),vol:cats.map(()=>0),amount:cats.map(()=>0),pairs:rr.map(()=>[0,0])}}
+function summarize_(rows,c,m){
+ let map=mapping_(c,m),dict=new Map(c.dict),orders=new Map(),staff=new Map(),unassigned=0
+ for(let [id,date,p,item,q,v] of rows){
+ check_(id&&p&&item&&isFinite(+q)&&isFinite(+v),'Некорректная строка продаж '+m)
+ let cat=cats.indexOf(dict.get(item)||guess_(item));check_(cat>=0,'Категория '+item)
+ let k=JSON.stringify([p,id]);if(!orders.has(k))orders.set(k,{p,lines:new Map()})
+ let a=orders.get(k).lines;if(!a.has(cat))a.set(cat,[0,0]);a.get(cat)[0]+=+q;a.get(cat)[1]+=+v
+ }
+ for(let {p,lines} of orders.values()){
+ if(!map.has(p)||p==='Без продавца'){unassigned++;continue}
+ if(!staff.has(p))staff.set(p,record_(p,map.get(p),c.rr))
+ let x=staff.get(p),present=new Set(),b=false,d=0
+ for(let [i,[q,v]] of lines){
+ x.vol[i]+=q;x.sales+=v;x.amount[i]+=v;if(i<7)x.qty+=q;else if(i<19)x.extra+=v
+ if(q<=0)continue
+ x.count[i]++;present.add(cats[i]);if(i<7)b=true;else if(i<19)d++
+ if([2,3,6].includes(i))present.add('Винил')
+ }
+ if(!present.size)continue
+ if(b)present.add('Покрытия')
+ x.n++;x.base+=+b;x.dop+=+(d>0);x.both+=+(b&&d>0);x.only+=+(!b&&d>0&&!present.has('Прочее'));x.mix[Math.min(4,d)]++
+ c.rr.forEach(([a,t],i)=>{if(present.has(a)){x.pairs[i][0]++;if(present.has(t))x.pairs[i][1]++}})
+ }
+ return {rows:[...staff.values()],unassigned,total:new Set(rows.map(r=>r[0])).size}
+}
+function combine_(rows,rr,group){
+ let out=new Map()
+ for(let x of rows){let k=group(x);if(!out.has(k))out.set(k,record_(k,x.s,rr))
+ let z=out.get(k);for(let f of ['n','base','dop','both','only','qty','sales','extra'])z[f]+=x[f]
+ for(let f of ['mix','count','vol','amount'])x[f].forEach((a,i)=>z[f][i]+=a)
+ x.pairs.forEach((a,i)=>a.forEach((b,j)=>z.pairs[i][j]+=b))}
+ return [...out.values()].map(x=>{
+ x.v=x.pairs.map(([b,d])=>b?d/b:null)
+ let w=sum_(rr,(_,i)=>x.v[i]==null?0:+rr[i][2]);x.score=w?sum_(rr,(r,i)=>r[2]*x.v[i])/w:null;return x
+ }).sort((a,b)=>(b.score??-1)-(a.score??-1))
+}
+function leaders_(a,f){let ok=a.filter(x=>f(x)!=null);let max=Math.max(...ok.map(f));return ok.filter(x=>f(x)===max)}
+function report_(months,rr,shop,owner){
+ let raw=months.flatMap(x=>x.rows),network=combine_(raw,rr,x=>x.p),local=shop?combine_(raw.filter(x=>x.s===shop),rr,x=>x.p):network
+ let total=combine_(local,rr,()=>'*')[0]||Object.assign(record_('*',shop,rr),{v:rr.map(()=>null)})
+ let net=combine_(network,rr,()=>'*')[0]||total
+ let mean=a=>rr.map((_,i)=>avg_(a.map(x=>x.v[i])))
+ let best=rr.map((_,i)=>leaders_(network,x=>x.v[i]).map(x=>({p:x.p,v:x.v[i],pair:x.pairs[i]})))
+ let pot=rr.map(([,t],i)=>{let j=cats.indexOf(t),p=total.pairs[i];return !best[i].length||!net.count[j]?0:Math.max(0,best[i][0].v*p[0]-p[1])*Math.max(0,net.amount[j]/net.count[j])})
+ let stores=combine_(raw,rr,x=>x.s),storeTop=leaders_(stores,x=>x.score).map(x=>x.p)
+ let clean=x=>{if(shop&&!owner){delete x.sales;delete x.extra;delete x.amount}return x}
+ local.forEach(x=>{x.rank=x.score==null?null:1+network.filter(y=>y.score>x.score).length;clean(x)})
+ let result={local,total:clean(total),mean:mean(local),network:mean(network),weighted:net.v,best,pot,storeTop,first:leaders_(network,x=>x.score).map(x=>x.p),size:network.length}
+ if(!shop){result.stores=stores;result.missing=sum_(months,x=>x.unassigned);result.rawCount=sum_(months,x=>x.total)}
+ if(shop&&!owner){
+ let short=p=>p.split(' ').slice(0,2).join(' ')
+ result.first=result.first.map(short);for(let a of best)for(let z of a)z.p=short(z.p)
+ }
+ return result
+}
+function awards_(months,rr){
+ let people=new Map(),stores=new Map()
+ for(let [m,snap] of months){
+ for(let [tab,by] of [[people,x=>x.p],[stores,x=>x.s]]){
+ let group=combine_(snap.rows,rr,by)
+ for(let x of group){if(!tab.has(x.p))tab.set(x.p,{p:x.p,n:0,base:0,dop:0,both:0,wins:[],scores:[]})
+ let z=tab.get(x.p);for(let f of ['n','base','dop','both'])z[f]+=x[f];if(x.score!=null)z.scores.push(x.score)}
+ rr.forEach((r,i)=>leaders_(group,x=>x.v[i]).forEach(x=>tab.get(x.p).wins.push([m,i])))
+ }}
+ function winners(tab){return [...tab.values()].filter(x=>x.wins.length).sort((a,b)=>b.wins.length-a.wins.length).map(({scores,...x})=>x)}
+ let a=[...people.values()].filter(x=>x.scores.length>1)
+ return {people:winners(people),shops:winners(stores),stable:leaders_(a,x=>-avg_(x.scores.map(v=>(v-avg_(x.scores))**2))).map(x=>x.p),months:months.length}
+}
+function growth_(a,b){
+ let map=new Map(b.local.map(z=>[z.p,z.score])),diff=z=>z.score-map.get(z.p)
+ return leaders_(a.local.filter(z=>map.get(z.p)!=null&&z.score!=null&&diff(z)>0),diff).map(z=>z.p)
+}
+
+const DEMO=null
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=x=>Math.round(x).toLocaleString('ru-RU'),pct=x=>x==null?'—':Math.round(x*100)+'%',money=x=>num(x)+' ₽',smallName=p=>esc(p.split(' ').slice(0,2).join(' ')),sum=sum_,mean=avg_
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4q6 4 0 7M18 15q4 1 4 6','M8 3h8v6q0 5-4 6-4-1-4-6zM8 5H3q0 6 6 6M16 5h5q0 6-6 6M12 15v5M7 21h10','M3 9l2-6h14l2 6q-2 4-6 1-3 3-6 0-4 3-6-1M5 12v9h14v-9M10 21v-6h4v6','M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6','M3 5h18v14H3zM3 10h18M10 10v9','M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4zM12 14v3','M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z','M10 4H4v16h6M9 12h12m-5-5 5 5-5 5','M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h6','M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4','M4 6h16v15H4zM4 10h16M8 3v5M16 3v5','M3 18l7-7 4 4 7-9m-6 0h6v6']
+const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+let data,setting,token='',page=0,who='',benchmark=0,focusStore='',query={},mode='Владелец',preview=null,timer,seq=0
+const titles=['Обзор продаж','Продавцы','Доска почёта','Магазины','Импорт 1С','Справочники','Доступ и журнал'],monthsRU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']
+const period=m=>m?monthsRU[+m.slice(5)-1]+' '+m.slice(0,4):'—'
+function opts(a,v){return a.map(t=>{let [k,l]=Array.isArray(t)?t:[t,t];return '<option value="'+esc(k)+'" '+(k==v?'selected':'')+'>'+esc(l)+'</option>'}).join('')}
+function msg(s,ms=4500){clearTimeout(timer);$('msg').textContent=s;if(ms)timer=setTimeout(()=>$('msg').textContent='',ms)}
+function fail(e){msg(e.message||e,9000);if(String(e).includes('Сеанс завершён'))exitApp()}
+const isGoogle=typeof google!=='undefined'&&!!google.script?.run
+const canonical=s=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(s).trim())
+let endpoint=(read('gpEndpoint3')||window.GLAVPOL_URL||'').trim()
+const sessionKey=()=>isGoogle?'gpGoogleToken3':'gpSession3:'+endpoint
+function connectScreen(reason=''){
+ $('root').innerHTML='<form class="box login" id="connect"><div class="logo" role="img" aria-label="ГлавПол"></div><h2>Подключение Google</h2><p>Вставьте ссылку веб-приложения ГлавПол 3.1 с окончанием /exec. Браузер запомнит адрес.</p><input id="url" type="url" required placeholder="https://script.google.com/macros/s/…/exec" value="'+esc(endpoint)+'"><button class="gold">Подключить</button><small>'+esc(reason)+'</small></form>'
+ $('connect').onsubmit=e=>{e.preventDefault();let s=$('url').value.trim();if(!canonical(s))return msg('Нужна ссылка https://script.google.com/macros/s/…/exec')
+ endpoint=s;save('gpEndpoint3',s);launch()}
+}
+async function rpc(fn,...args){
+ if(isGoogle)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(x=>no(Error(x.message||x)))[fn](...args))
+ check_(canonical(endpoint),'Укажите ссылку /exec')
+ let r
+ try{let res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({app:'GLAVPOL3',fn,args}),redirect:'follow',credentials:'omit'})
+ r=await res.json();if(r.app!=='GLAVPOL3')throw Error('version')}
+ catch(e){throw Error('Нет ответа ГлавПол 3.1. Проверьте адрес и права Google либо откройте /exec напрямую.')}
+ if(!r.ok)throw Error(r.error);return r.value
+}
+async function launch(){
+ if(!isGoogle&&!canonical(endpoint))return connectScreen()
+ 
+ try{
+ $('root').innerHTML='<div class="box login"><div class="logo"></div>Подключаемся к Google…</div>'
+ await start()
+ }catch(e){if(!isGoogle)connectScreen(e.message);else $('root').innerHTML='<div class="box login">'+esc(e.message)+'<p>Проверьте разрешения приложения и обновите страницу.</p></div>'}
+}
+
+const api=(op,q={})=>rpc('api',token,op,q)
+function save(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch{}}
+function read(k){try{return localStorage.getItem(k)||''}catch{return ''}}
+function theme(){document.body.classList.toggle('dark');save('gpTheme',document.body.classList.contains('dark')?'dark':'light')}
+if(read('gpTheme')==='dark')document.body.classList.add('dark')
+function demoData(q){
+ let list=Object.keys(DEMO),a=q.a||list[list.length-1],b=q.b||list[list.length-2],shop=mode==='Владелец'?focusStore:mode
+ let sel=(m,end)=>list.filter(t=>q.span==='range'?t>=m&&t<=(end||m):t===m),ma=sel(a,q.end),mb=sel(b,q.endB)
+ check_(ma.length&&mb.length,'Проверьте границы периода')
+ let result={role:mode,list,a,b,ma,mb,rr:rules,x:report_(ma.map(m=>DEMO[m]),rules,shop,adminView()),y:report_(mb.map(m=>DEMO[m]),rules,shop,adminView()),board:awards_([[a,DEMO[a]]],rules)}
+ let an=report_(ma.map(m=>DEMO[m]),rules,''),bn=report_(mb.map(m=>DEMO[m]),rules,'')
+ result.x.growth=growth_(an,bn);if(adminView())result.x.stores=an.stores
+ return result
+}
+async function load(ch={}){
+ let id=++seq,q={...query,...ch};try{
+ if(!DEMO)msg('Пересчитываем показатели…',0)
+ let d=DEMO?demoData(q):await api('dashboard',q);if(id!==seq)return
+ data=d;query={...q,a:d.a,b:d.b};mode=d.role;msg('');render()
+ }catch(e){if(data)render();fail(e)}
+}
+function adminView(){return mode==='Владелец'}
+function goto(n,p=''){if(working)return msg('Подождите окончания операции');if(page===4&&job){if(n===4)return;if(!confirm('Уйти из импорта и сбросить текущий выбор?'))return;job=null}page=n;who=p;render();scrollTo(0,0)}
+function table(head,rows,foot=[]){
+ let tr=(a,t='td')=>'<tr>'+a.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>'
+ return '<div class="scroll"><table><thead>'+tr(head,'th')+'</thead><tbody>'+rows.map(r=>tr(r)).join('')+'</tbody><tfoot>'+foot.map(r=>tr(r)).join('')+'</tfoot></table></div>'
+}
+function box(title,inner,extra=''){return '<section class="box"><div class="row"><h2>'+title+'</h2>'+extra+'</div>'+inner+'</section>'}
+function tile(title,n,sub,i,hero=false){return '<div class="box '+(hero?'hero':'')+'"><div class="row"><small>'+title+'</small><span class="symbol push">'+icon(i)+'</span></div><div class="num">'+n+'</div><small>'+sub+'</small></div>'}
+function delta(a,b,pt=false){if(a==null||b==null||(!pt&&!b))return '—';let diff=Math.round(100*(pt?a-b:(a-b)/b));return '<b class="'+(diff>0?'ok':diff<0?'bad':'mut')+'">'+(diff>0?'↗ +':diff<0?'↘ ':'')+diff+(pt?' п.п.':'%')+'</b>'}
+function label(i){let r=data.rr[i];return esc(r[0])+' + '+esc(r[1])}
+function score(x){return x.score==null?'—':Math.round(x.score*100)}
+function benchmarkSelect(){return '<select class="push mini" onchange="benchmark=+this.value;render()">'+opts([[0,'Среднее сети'],[1,'Среднее выборки'],[2,'Лучший в сети']],benchmark)+'</select>'}
+function reference(i){return [data.x.network[i],data.x.mean[i],data.x.best[i][0]?.v][benchmark]}
+function color(v,i){let ref=reference(i);return '<b class="'+(v==null||ref==null?'mut':v>=ref?'ok':v>=ref-.05?'mid':'bad')+'">'+pct(v)+'</b>'}
+function sellerBtn(x){return '<button class="link" onclick="goto(1,data.x.local['+data.x.local.indexOf(x)+'].p)"><span class="avatar">'+esc(x.p.split(' ').slice(0,2).map(s=>s[0]).join(''))+'</span>'+smallName(x.p)+'</button>'}
+function compareChart(a,b){
+ let order=data.rr.map((_,i)=>i).sort((i,j)=>(a[j]??-1)-(a[i]??-1)).slice(0,5)
+ return box('Дополнительные продажи','<p><span class="bullet" style="background:var(--gold)"></span>Период 1　<span class="bullet" style="background:var(--graph)"></span>Период 2</p>'+order.map(i=>'<div class="line"><span>'+label(i)+'</span><div><div class="bar"><i style="width:'+100*(a[i]||0)+'%"></i></div><div class="bar sub"><i style="width:'+100*(b[i]||0)+'%"></i></div></div><b>'+pct(a[i])+'</b></div>').join(''),'<span class="pill push">Топ-5</span>')
+}
+function donut(t){
+ let colors=['#dfe5eb','#ffbe27','#405675','#56ac9a','#a596ce'],pos=0,stops=t.mix.map((v,i)=>{let from=pos;pos+=100*v/(t.n||1);return colors[i]+' '+from+'% '+pos+'%'}).join(',')
+ return box('Состав заказов','<p>Количество видов допов в заказе</p><div class="row" style="justify-content:space-evenly;gap:20px;padding:16px 0"><div class="ring" style="background:conic-gradient('+stops+')"><div><b>'+pct(t.n?t.dop/t.n:null)+'</b><small>с допами</small></div></div><div class="legend">'+t.mix.map((v,i)=>'<div><i class="bullet" style="background:'+colors[i]+'"></i>'+['Без допов','1 вид','2 вида','3 вида','4 и более'][i]+'<b class="push">'+num(v)+'</b></div>').join('')+'</div></div><div class="row"><small>Только дополнительные товары</small><b class="push">'+num(t.only)+'</b></div>')
+}
+function overview(person){
+ let x=data.x,y=data.y,t=person||x.total,o=person?y.local.find(z=>z.p===t.p):y.total,v=person?t.v:x.mean,u=person?o?.v||[]:y.mean
+ let h=person?'<div class="row" style="margin-bottom:15px"><button onclick="goto(1)">← Все продавцы</button><span class="tag">Место в сети '+(t.rank||'—')+' из '+x.size+'</span><b>'+score(t)+' / 100 баллов</b></div>':''
+ h+='<div class="grid">'+[['Всего заказов','n',9],['С покрытием','base',10],['С допами','dop',5],['Продано, м²','qty',12]].map(([l,k,i],j)=>tile(l,num(t[k]),delta(t[k],o?.[k])+' к периоду 2',i,!j)).join('')+'</div>'
+ h+='<div class="duo">'+compareChart(v,u)+donut(t)+'</div>'
+ let gap=data.rr.map((_,i)=>i).filter(i=>v[i]!=null&&reference(i)>v[i]).sort((i,j)=>reference(j)-v[j]-reference(i)+v[i])[0]
+ if(gap!=null){let [b,d]=t.pairs[gap],g=reference(gap)
+ h+='<div class="notice"><b>Зона роста · '+label(gap)+'</b>　'+pct(v[gap])+' при ориентире '+pct(g)+'. '+(person?g===1?'После пропуска 100% в этом периоде недостижимы. Предлагайте доп в каждом следующем заказе.':'Для достижения ориентира нужны заказы подряд с этим допом — '+Math.ceil((g*b-d)/(1-g)-1e-9)+'.':'Сравните результаты команды по этой связке.')+'</div>'}
+ h+=box('Все связки','<p>'+(person?'Личные проценты':'Каждый продавец имеет равный вес')+' · жёлтым выделено отставание до 5 п.п.</p>'+table(['Связка','Совпало / база','Период 1','Период 2','Динамика','По заказам','Сеть','Топ-1'],data.rr.map((r,i)=>[label(i),t.pairs[i][1]+' / '+t.pairs[i][0],color(v[i],i),pct(u[i]),delta(v[i],u[i],true),pct(t.v[i]),pct(x.network[i]),pct(x.best[i][0]?.v)])),benchmarkSelect())
+ if(!person){
+ h+='<div class="grid">'+tile('Покрытие и допы',num(t.both),'В одном заказе',10)+tile('Доля с допами',pct(t.base?t.both/t.base:null),'Среди заказов покрытий',9)+tile('Сотрудники',x.local.length,'С продажами в периоде',1)+tile('Упущенная выручка',money(sum(x.pot,n=>n)),'Оценка до уровня лидеров',12)+'</div>'
+ h+=box('Потенциал дополнительных продаж','<p>Для каждой связки берём разрыв до лучшего процента сети и умножаем на число базовых заказов и среднюю сумму допа по сети. Одна покупка может участвовать в нескольких связках. Общая оценка может быть завышена.</p>'+table(['Связка','По заказам','Лидер','Оценка'],x.pot.map((n,i)=>[label(i),pct(t.v[i]),pct(x.best[i][0]?.v),money(n)])))
+ }
+ if(adminView())h+='<div class="grid">'+tile('Выручка',money(t.sales),'По строкам 1С',9)+tile('Средний чек',t.n?money(t.sales/t.n):'—','На заказ',12)+tile('Выручка допов',money(t.extra),'Все виды допов',5)+tile('Доля допов',pct(t.sales?t.extra/t.sales:null),'В выручке',10)+'</div>'
+ h+=box('По категориям',table(['Категория','Заказы','Период 2','Объём',...(adminView()?['Выручка']:[])],cats.map((c,i)=>[c,t.count[i],o?.count[i]??'—',num(t.vol[i])+(i<7?' м²':''),...(adminView()?[money(t.amount[i])]:[])])))
+ return h
+}
+let pairA=0,pairB=1
+function sellers(){
+ let x=data.x,y=data.y,rows=x.local,a=rows[pairA]||rows[0],b=rows[pairB]||rows[1],people=rows.map((r,i)=>[i,r.p]),foot=[[adminView()?'Выборка · по людям':'Магазин · по людям',x.mean],['По заказам',x.total.v],['Сеть · по людям',x.network],['Сеть · по заказам',x.weighted],['Прошлый месяц',data.prev||data.rr.map(()=>null)],['Норматив · лидер',x.best.map(r=>r[0]?.v)]]
+ let h=box('Результаты команды','<p>Нажмите на имя для просмотра личной динамики. При равном балле место общее.</p>'+table(['Сотрудник','Место в сети','Баллы','Заказы','Покрытия','С допами','м²',...(adminView()?['Выручка']:[]),...data.rr.map((r,i)=>label(i).replace(' + ','<br>+ '))],rows.map(z=>[sellerBtn(z),z.rank||'—',score(z),z.n,z.base,z.dop,num(z.qty),...(adminView()?[money(z.sales)]:[]),...z.v.map(color)]),foot.map(([l,v])=>[l,...Array(adminView()?7:6).fill(''),...v.map(pct)])),benchmarkSelect())
+ if(a&&b&&adminView())h+=box('Сравнить сотрудников','<div class="row"><select onchange="pairA=+this.value;render()">'+opts(people,rows.indexOf(a))+'</select><select onchange="pairB=+this.value;render()">'+opts(people,rows.indexOf(b))+'</select></div>'+compareChart(a.v,b.v).replace('Период 1',smallName(a.p)).replace('Период 2',smallName(b.p))+table(['Связка',smallName(a.p),smallName(b.p)],data.rr.map((r,i)=>[label(i),pct(a.v[i]),pct(b.v[i])])))
+ return h
+}
+function board(){
+ let x=data.x,d=data.board
+ let h=box('Лидеры сети','<p>В каждой категории все участники с лучшим процентом получают по одному очку. Минимального количества заказов нет.</p><div class="notice">Лучший балл · <b>'+ (x.first.map(smallName).join(', ')||'—')+'</b><br>Магазин по общему баллу · <b>'+(x.storeTop.map(esc).join(', ')||'—')+'</b><br>Стабильность за год · '+(d.stable.map(smallName).join(', ')||'нужно два месяца')+'<br>Рост по баллам · '+(x.growth.map(smallName).join(', ')||'нет роста')+'</div>'+table(['Связка','Первое место','Процент','Доп / база'],x.best.map((a,i)=>[label(i),'<div class="wrap">'+(a.map(r=>smallName(r.p)).join(', ')||'—')+'</div>',pct(a[0]?.v),a.map(r=>r.pair[1]+' / '+r.pair[0]).join(' · ')||'—'])))
+ for(let [title,arr] of [['Продавцы',d.people],['Магазины',d.shops]]){
+ h+=box(title+' · '+data.a.slice(0,4),'<p>Накоплено за год. Загружено месяцев — '+d.months+'. Нажмите на число побед для детализации.</p>'+table(['Победитель','Очки','Заказы','Покрытия','С допами','Вместе'],arr.map(z=>[smallName(z.p),'<details><summary class="tag">'+z.wins.length+'</summary>'+z.wins.map(([m,i])=>period(m)+' · '+label(i)).join('<br>')+'</details>',z.n,z.base,z.dop,z.both])))
+ }
+ return h
+}
+function storesView(){let x=data.x;return box('Сравнение магазинов',table(['Магазин','Балл','Заказы','Покрытия','С допами','м²','Выручка',...data.rr.map((r,i)=>label(i).replace(' + ','<br>+ '))],x.stores.map(z=>['<button class="link" onclick="focusStore=shops['+shops.indexOf(z.p)+'];page=0;load({shop:focusStore})">'+esc(z.p)+' →</button>',score(z),z.n,z.base,z.dop,num(z.qty),money(z.sales),...z.v.map(color)])))}
+function render(){
+ let own=adminView(),list=data.list.slice().reverse().map(m=>[m,period(m)]),person=data.x?.local.find(x=>x.p===who),nav='<aside><div class="logo" role="img" aria-label="ГлавПол — напольные покрытия"></div><div class="eyebrow">Статистика продаж</div>'+titles.map((t,i)=>!own&&i>2||DEMO&&i>3?'':(i===4?'<div class="eyebrow">Управление</div>':'')+'<button class="'+(page===i?'active':'')+'" onclick="goto('+i+')">'+icon(i)+t+'</button>').join('')+'<div class="spacer"></div><button onclick="theme()">'+icon(7)+'Сменить тему</button>'+(!DEMO?'<button onclick="exitApp()">'+icon(8)+'Выйти</button>':'')+'</aside>'
+ let h='<header><div><small>ГлавПол　/　'+esc(mode)+'</small><h1>'+(person?esc(person.p):titles[page])+'</h1></div>'
+ if(DEMO)h+='<div class="row"><span class="tag">Демо</span><select onchange="mode=this.value;focusStore=who=\'\';page=0;load({shop:\'\'})">'+opts(['Владелец',...shops],mode)+'</select></div>'
+ else if(own)h+='<a href="'+esc(data.url)+'" target="_blank" rel="noopener">Google Таблицы ↗</a><button class="gold" onclick="goto(4)">'+icon(4)+'Импорт Excel</button>'
+ h+='</header>'
+ if(DEMO)h+='<p>Август 2021–2026 · Имена заменены кодами, распределение между магазинами условное. В каждом году доступен один месяц.</p>'
+ if(page<4&&list.length){
+ h+='<div class="filters row">'+icon(11)+'<select onchange="load({span:this.value,end:query.a,endB:query.b})">'+opts([['month','Месяц'],['quarter','Квартал'],['year','Год'],['range','Интервал']],query.span)+'</select>'
+ for(let [k,end,text] of [['a','end','Период 1'],['b','endB','Период 2']]){
+ h+='<label>'+text+'<select onchange="load({'+k+':this.value,'+end+':this.value})">'+opts(list,data[k])+'</select></label>'
+ if(query.span==='range')h+='<label>по <select onchange="load({'+end+':this.value})">'+opts(list,query[end]||data[k])+'</select></label>'
+ }
+ if(own&&page<2)h+='<select class="push" onchange="focusStore=this.value;who=\'\';load({shop:focusStore})">'+opts([['','Вся сеть'],...shops],focusStore)+'</select>'
+ h+='</div>'
+ if(query.span&&query.span!=='month')h+='<p>Учтены только загруженные месяцы · '+data.ma.join(', ')+' / '+data.mb.join(', ')+'</p>'
+ if(data.x.missing)h+='<div class="notice">В исходном файле · '+data.x.rawCount+' заказов. Без назначения · '+data.x.missing+' заказов. Они сохранены в базе и исключены из показателей команды.</div>'
+ h+=page===0||person?overview(person):page===1?sellers():page===2?board():storesView()
+ }else if(page===4)h+=importView()
+ else if(page>4)h+='<div id="panel">Загрузка…</div>'
+ else h+=box('Пока нет продаж',own?'<button onclick="goto(4)">Загрузить Excel</button>':'Обратитесь к владельцу для загрузки данных.')
+ $('root').innerHTML=nav+'<main>'+h+'<footer>ГлавПол 3.1 · '+(DEMO?'Автономная демонстрация':'Синхронизация каждые 30 с · данные на '+new Date().toLocaleTimeString('ru-RU'))+'</footer></main>'
+ if(page>4)settings()
+}
+async function authScreen(){
+ let {accounts,version}=await rpc('publicInfo')
+ check_(version===3,'Ссылка ведёт на другую версию. Вставьте /exec от нового проекта ГлавПол 3.1.')
+ $('root').innerHTML='<form class="box login" id="auth"><div class="appearance"><button type="button" onclick="theme()">'+icon(7)+'Сменить тему</button></div><div class="logo" role="img" aria-label="ГлавПол"></div><h2>Статистика продаж</h2><p class="ok">Google Таблицы подключены</p><label>Кабинет</label><select id="account">'+opts(accounts.map((n,j)=>[j,n]),0)+'</select><input type="password" id="pwd" minlength="12" placeholder="Пароль" autocomplete="current-password" required><label><input id="keep" type="checkbox" checked>Запомнить на 30 дней</label><button class="gold">Войти</button>'+(isGoogle?'':'<button type="button" onclick="connectScreen()">Изменить подключение</button>')+'</form>'
+ $('auth').onsubmit=async e=>{e.preventDefault();try{let i=+$('account').value,keep=$('keep').checked;msg('Входим…',0);token=await rpc('login',i,await derive(i,$('pwd').value));save(sessionKey(),keep?token:'');$('root').innerHTML='';await load()}catch(e){fail(e)}}
+}
+async function derive(i,s){
+ check_(s.length>=12,'Пароль от 12 символов')
+ let enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(s),'PBKDF2',false,['deriveBits'])
+ return Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('GlavPol.v1.'+i),iterations:600000},key,256)),x=>x.toString(16).padStart(2,'0')).join('')
+}
+function exitApp(){job=null;if(token)api('exit').catch(()=>{});seq++;token='';save(sessionKey(),'');data=setting=preview=null;page=0;query={};who=focusStore='';$('root').innerHTML='';authScreen().catch(e=>msg(e.message))}
+async function workbook(file){
+ check_(file&&file.size<12000000,'Каждый файл должен быть в формате XLSX и меньше 12 МБ')
+ let buf=await file.arrayBuffer(),dv=new DataView(buf),u16=n=>dv.getUint16(n,true),u32=n=>dv.getUint32(n,true),decode=b=>new TextDecoder().decode(b)
+ let e=buf.byteLength-22;while(e>0&&u32(e)!==0x06054b50)e--;check_(e>0,'Нужен файл .xlsx')
+ let pos=u32(e+16),parts={}
+ for(let i=0;i<u16(e+10);i++){
+ check_(u32(pos)===0x02014b50,'Ошибка архива')
+ let len=u16(pos+28),path=decode(buf.slice(pos+46,pos+46+len))
+ if(['xl/sharedStrings.xml','xl/worksheets/sheet1.xml'].includes(path)){
+ let off=u32(pos+42),start=off+30+u16(off+26)+u16(off+28),bytes=buf.slice(start,start+u32(pos+20))
+ check_(u32(pos+24)<45000000,'Слишком большой лист')
+ parts[path]=u16(pos+10)===0?decode(bytes):await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
+ }
+ pos+=46+len+u16(pos+30)+u16(pos+32)
+ }
+ return xmlRows(parts['xl/sharedStrings.xml']||'',parts['xl/worksheets/sheet1.xml']||'')
+}
+function xmlRows(ss,sheet){
+ const text=xml=>[...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map(t=>t[1]).join('').replace(/&(?:lt|gt|amp|quot|apos);/g,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'"}[x]))
+ let strings=[...ss.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(z=>text(z[1])),rows=[]
+ for(let z of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+ let row=['',null,null]
+ for(let r of z[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+ let col=r[1].match(/\br="([ABC])\d+"/);if(!col||!r[2])continue
+ let v=r[2].match(/<v>(.*?)<\/v>/)?.[1]
+ row['ABC'.indexOf(col[1])]=r[1].includes('t="s"')?strings[+v]:r[1].includes('inlineStr')?text(r[2]):v??null
+ }
+ if(row[0])rows.push(row)
+ }
+ check_(rows.length,'Не найден первый лист с колонками A, B и C');return rows
+}
+let job=null,working=false
+function fileMonth(name){
+ let s=name.toLowerCase().replace(/ё/g,'е').replace(/\.xlsx$/,'').replace(/[^а-яa-z0-9]+/g,' ').trim()
+ let match=s.match(/(?:^| )(20\d\d) (0?[1-9]|1[012])(?: |$)/)||s.match(/(?:^| )(20\d\d)(0[1-9]|1[012])(?: |$)/)
+ if(match)return match[1]+'-'+match[2].padStart(2,'0')
+ match=s.match(/(?:^| )(0?[1-9]|1[012]) (20\d\d)(?: |$)/)
+ if(match)return match[2]+'-'+match[1].padStart(2,'0')
+ let y=s.match(/20\d\d/),i=['янв','фев','мар','апр','ма[йя]','июн','июл','авг','сен','окт','ноя','дек'].findIndex(r=>new RegExp('(?:^| |[0-9])'+r+'[а-я]*(?: |[0-9]|$)').test(s))
+ return y&&i>=0?y[0]+'-'+String(i+1).padStart(2,'0'):''
+}
+function detectFile(rows,name){
+ let dates=new Set()
+ for(let [t] of rows){
+ if(!/Заказ покупателя/i.test(t))continue
+ let r=t.match(/\sот\s+(\d\d)\.(\d\d)\.(20\d\d)/i)
+ check_(r&&+r[2]>0&&+r[2]<=12&&+r[1]>0&&+r[1]<=new Date(+r[3],+r[2],0).getDate(),'Ошибка даты в заказе '+t)
+ dates.add(r[3]+'-'+r[2])
+ }
+ check_(dates.size, 'Заказы не найдены')
+ check_(dates.size===1,'Разные месяцы внутри файла · '+[...dates].sort().join(', ')+'. Разделите выгрузку в 1С.')
+ const m=[...dates][0],hint=fileMonth(name),a=parse_(rows,m)
+ return {m,hint,conflict:!!hint&&hint!==m,n:a.n,products:[...new Set(a.lines.map(r=>r[3]))],people:[...new Set(a.lines.map(r=>r[2]))].filter(s=>s!=='Без продавца'),missing:[...new Set(a.lines.filter(r=>r[2]==='Без продавца').map(r=>r[0]))]}
+}
+function importView(){
+ return box('Импорт из 1С','<div id="drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();chooseBatch(event.dataTransfer.files)" style="border:2px dashed var(--line);border-radius:16px;text-align:center;padding:26px 8px;margin:15px 0;background:var(--bg)">'+icon(4)+'<h2>Перетащите сюда файлы Excel</h2><p>Один месяц в каждом XLSX · можно выбрать сразу 15 и больше</p><input hidden type="file" id="source" multiple accept=".xlsx" onchange="chooseBatch(this.files);this.value=\'\'"><button class="gold" onclick="document.getElementById(\'source\').click()">Выбрать файлы</button></div><div id="meter"></div><div id="batch"></div><details><summary>Учебная проверка без файла</summary><p>Только для отдельной учебной таблицы.</p><input type="month" id="month" value="2026-03"><button onclick="sampleBatch()">Проверить два заказа</button></details>')+box('Исходные строки','<div class="row"><select id="rawMonth">'+opts(data.list.map(m=>[m,period(m)]),data.a)+'</select><button onclick="readRaw()">Посмотреть</button><button onclick="readRaw(true)">Скачать CSV</button></div><p>Для XLSX откройте таблицу владельца и выберите «Файл → Скачать → Microsoft Excel».</p><div id="raw"></div>')
+}
+function sampleBatch(){try{let m=$('month').value;chooseBatch([{name:m+'.xlsx',demo:example(m)}])}catch(e){fail(e)}}
+const getRows=f=>f.demo?Promise.resolve(f.demo):workbook(f)
+function progressBatch(text,i,n){if($('meter'))$('meter').innerHTML='<p>'+esc(text)+'</p><progress class="wide" max="'+Math.max(n,1)+'" value="'+i+'"></progress>'}
+function activeFiles(){return job.files.filter(f=>f.pick&&!f.error).sort((a,b)=>a.m.localeCompare(b.m))}
+function cleanReview(){job.ready=false;job.goods=[];job.people=[];job.fixes=new Map();job.assign=new Map();job.edits=new Map()}
+function chooseOne(i,state){
+ let f=job.files[i]
+ if(state)job.files.forEach(z=>{if(z.m===f.m)z.pick=false})
+ f.pick=state;cleanReview();showFiles()
+}
+function showFiles(){
+ if(!$('batch')||!job)return
+ let rows=job.files.map((f,i)=>{
+ let note=f.error||[f.hint?'':'По датам заказов',f.conflict?'В имени '+period(f.hint)+' · подтвердите даты заказов':'',f.duplicate?'Повтор месяца · выберите один файл':'',f.old?'Есть в базе':''].filter(Boolean).join(' · ')
+ return ['<input aria-label="Выбрать файл" type="checkbox" '+(f.pick?'checked ':'')+(f.error?'disabled ':'')+'onchange="chooseOne('+i+',this.checked)">', '<div class="wrap">'+esc(f.file.name)+'</div>',f.m?period(f.m):'—',f.n||'—','<div class="wrap '+(f.error?'bad':note?'mid':'ok')+'">'+esc(note||'Готов')+'</div>']
+ })
+ let chosen=activeFiles()
+ $('batch').innerHTML='<h3>1. Проверьте месяцы · выбрано '+chosen.length+' из '+job.files.length+'</h3>'+table(['Взять','Файл','По заказам','Заказов','Проверка'],rows)+'<p>Если название не совпало с датами, поставьте галочку для подтверждения периода из заказов. Для повторов можно выбрать один файл на месяц.</p><button class="gold" '+(!chosen.length?'disabled':'')+' onclick="reviewBatch()">Сверить с таблицей</button><div id="decisions"></div>'
+}
+async function chooseBatch(files){
+ if(working||!files.length)return
+ files=Array.from(files)
+ if(job?.ready&&!confirm('Начать новый выбор и убрать неподтверждённые правки?'))return
+ let session=token;working=true;job={files:[]};cleanReview();$('batch').innerHTML=''
+ try{
+ for(let file of Array.from(files)){
+ if(session!==token)return
+ progressBatch('Чтение '+(job.files.length+1)+' из '+files.length+' · '+file.name,job.files.length,files.length)
+ try{let a=detectFile(await getRows(file),file.name);job.files.push({...a,file,pick:!a.conflict,old:data.list.includes(a.m)})}
+ catch(e){job.files.push({file,error:e.message})}
+ }
+ for(let f of job.files)if(f.m&&job.files.some(z=>z!==f&&z.m===f.m)){f.duplicate=true;f.pick=false}
+ $('meter').innerHTML='';showFiles()
+ }finally{working=false}
+ if(job&&activeFiles().length===job.files.length)await reviewBatch()
+}
+function allChoices(){
+ let fs=activeFiles(),set=new Set(fs.flatMap(f=>f.people))
+ for(let [,p] of job.fixes)if(p)set.add(p)
+ return [...set].sort((a,b)=>a.localeCompare(b,'ru'))
+}
+function peopleFor(f){
+ let set=new Set(f.people)
+ for(let id of f.missing){let p=job.fixes.get(f.m+'|'+id);if(p)set.add(p)}
+ return [...set]
+}
+function effective(person,m){
+ let d='',s=''
+ for(let [p,from,shop] of job.cfg.staff)if(p===person&&from<=m&&from>=d){d=from;s=shop}
+ for(let f of activeFiles()){let override=job.assign.get(person+'|'+f.m);if(override&&f.m<=m&&f.m>=d&&peopleFor(f).includes(person)){s=override;d=f.m}}
+ return s
+}
+async function reviewBatch(){
+ if(working)return
+ working=true;cleanReview();let fs=activeFiles(),session=token
+ try{
+ $('batch').inert=true;$('decisions').innerHTML=''
+ let cfg=await api('settings')
+ check_(cfg.batch===31,'Для пакетного импорта обновите Code.gs и действующее развёртывание до 3.1.')
+ job.cfg=cfg;job.ver=cfg.version;job.maps=new Map(fs.map(f=>[f.m,mapping_(cfg,f.m)]))
+ for(let [i,f] of fs.entries()){
+ if(token!==session)return
+ progressBatch('Проверка '+(i+1)+' из '+fs.length+' · '+period(f.m),i,fs.length)
+ let z=await api('preview',{m:f.m,rows:await getRows(f.file)})
+ check_(z.ver===cfg.version,'Справочники изменились. Повторите проверку.')
+ for(let [id,name] of z.prior||[])job.fixes.set(f.m+'|'+id,name)
+ Object.assign(f,{z,action:'merge',done:false})
+ }
+ let known=new Map(cfg.dict)
+ job.goods=[...new Set(fs.flatMap(f=>f.products))].map((s,i)=>({s,i,cat:known.get(s)||guess_(s),ask:!known.has(s)&&['Прочее','Винил уточнить'].includes(guess_(s))}))
+ job.ready=true;job.offset=0;$('meter').innerHTML='';decisions()
+ }catch(e){fail(e);if($('meter'))$('meter').innerHTML='<p class="bad">'+esc(e.message)+'</p>'}
+ finally{working=false;if($('batch'))$('batch').inert=false}
+}
+function decisions(){
+ let fs=activeFiles(),miss=fs.flatMap(f=>f.missing.map(id=>[f.m,id])),choices=[...new Set([...allChoices(),...job.cfg.staff.map(r=>r[0])])].sort()
+ job.miss=miss;job.choices=choices
+ $('decisions').innerHTML='<div style="margin-top:22px"><h3>2. Запись по месяцам · '+num(sum(fs,f=>f.n))+' заказов в файлах</h3>'+table(['Месяц','В базе, строк','Новые группы','Изменены','Вне файла, строк','Решение'],fs.map((f,i)=>[period(f.m),f.z.old,f.z.add,f.z.change,f.z.retained,f.z.old?'<select onchange="activeFiles()['+i+'].action=this.value">'+opts([['merge','Дополнить и обновить'],['preserve','Сохранить правки таблицы'],['replace','Заменить месяц целиком']],'merge')+'</select>':'Добавить']))+'<p>Группа — заказ, продавец и товар. Дополнение оставляет строки вне файла. Полная замена удалит их.</p>'+fs.map(f=>f.z.changed.length?'<details><summary>'+period(f.m)+' · изменения, первые 80</summary>'+table(['Заказ','Товар','Было, ₽','Станет, ₽'],f.z.changed.map(([a,b])=>[esc(a[0][0]),'<div class="wrap">'+esc(a[0][3])+'</div>',money(sum(a,x=>+x[5])),money(sum(b,x=>+x[5]))]))+'</details>':'').join('')+'</div>'+
+ (miss.length?'<h3>Заказы без ФИО</h3><p>Проверьте подставленные по истории имена. Для смены прежнего назначения понадобится полная замена месяца.</p>'+table(['Месяц','Заказ','Кому отнести'],miss.map(([m,id],i)=>[period(m),esc(id),'<select onchange="fixMissing('+i+',this.value)">'+opts([['','Оставить вне рейтинга'],...choices],job.fixes.get(m+'|'+id)||'')+'</select>'])):'')+
+ '<h3 style="margin-top:22px">3. Продавцы и магазины</h3><p>Выбор действует с указанного месяца до следующего назначения. Раскройте строку для перевода. Для исправления уже известного продавца включите показ всех.</p><label><input id="showStaff" type="checkbox" onchange="drawStaff()"> Показать всех</label><div id="staffBatch"></div>'+
+ '<h3 style="margin-top:22px">4. Категории товаров</h3><p>Один товар показывается один раз для всей партии. Изменённые категории сохранятся для всей истории. Можно оставить предложенные варианты.</p><div class="row"><input id="findGood" placeholder="Товар или коллекция" oninput="drawGoods(0)"><select id="goodsMode" onchange="drawGoods(0)">'+opts([['ask','Требуют проверки'],['all','Все товары'],['edit','Исправленные'],...cats],job.goods.some(g=>g.ask)?'ask':'all')+'</select></div><div class="row" style="margin-top:10px"><select id="bulkCat">'+opts(cats)+'</select><button onclick="massGoods()">Применить ко всем найденным</button></div><div id="goodsBatch"></div><div id="batchSummary"></div><div id="saveResult"></div>'
+ drawStaff();drawGoods(0)
+}
+function fixMissing(i,p){job.fixes.set(job.miss[i].join('|'),p);drawStaff()}
+function setShop(i,m,s){job.assign.set(job.people[i]+'|'+m,s);drawStaff()}
+function drawStaff(){
+ let fs=activeFiles(),people=job.people=allChoices(),rows=[]
+ for(let [i,p] of people.entries()){
+ let months=fs.filter(f=>peopleFor(f).includes(p)).map(f=>f.m)
+ if(!$('showStaff').checked&&months.every(m=>job.maps.get(m).has(p))&&!months.some(m=>job.assign.has(p+'|'+m)))continue
+ rows.push([esc(p),months.length,'<div style="text-align:left">'+months.map((m,j)=>'<label>'+period(m)+' <select onchange="setShop('+i+',&quot;'+m+'&quot;,this.value)">'+opts([['',effective(p,m)?'По истории · '+effective(p,m):'Выберите магазин'],...shops],job.assign.get(p+'|'+m)||'')+'</select></label>').map((a,j)=>j===1?'<details><summary>Другие месяцы</summary>'+a:a).join('')+(months.length>1?'</details>':'')+'</div>'])
+ }
+ $('staffBatch').innerHTML=rows.length?table(['Продавец','Месяцев','Назначение'],rows):'<p class="ok">Все продавцы уже распределены.</p>'
+ summaryBatch()
+}
+function filteredGoods(){
+ let s=$('findGood').value.trim().toLowerCase(),mode=$('goodsMode').value
+ return job.goods.filter(g=>g.s.toLowerCase().includes(s)&&(mode==='ask'?g.ask:mode==='all'?true:mode==='edit'?job.edits.has(g.s):g.cat===mode))
+}
+function editItem(i,v){let g=job.goods[i];if(v===g.cat)job.edits.delete(g.s);else job.edits.set(g.s,v);summaryBatch()}
+function massGoods(){let a=filteredGoods(),cat=$('bulkCat').value;if(!a.length||!confirm('Назначить «'+cat+'» всем найденным товарам ('+a.length+'), включая другие страницы?'))return
+ for(let g of a){if(g.cat===cat)job.edits.delete(g.s);else job.edits.set(g.s,cat)}drawGoods(0)}
+function drawGoods(k){
+ let a=filteredGoods();job.offset=k
+ $('goodsBatch').innerHTML='<p>Найдено '+a.length+' из '+job.goods.length+' · по 25 на странице</p>'+table(['Товар','Предложено','Итоговая категория'],a.slice(k,k+25).map(g=>['<div class="wrap">'+esc(g.s)+'</div>',esc(g.cat),'<select onchange="editItem('+g.i+',this.value)">'+opts(cats,job.edits.get(g.s)||g.cat)+'</select>']))+'<div class="row"><button '+(k?'':'disabled')+' onclick="drawGoods(job.offset-25)">← Назад</button><small>'+Math.floor(k/25+1)+' / '+Math.max(1,Math.ceil(a.length/25))+'</small><button '+(k+25>=a.length?'disabled':'')+' onclick="drawGoods(job.offset+25)">Далее →</button></div>'
+ summaryBatch()
+}
+function summaryBatch(){
+ let fs=activeFiles(),empty=new Set()
+ for(let f of fs)for(let p of peopleFor(f))if(!effective(p,f.m))empty.add(p)
+ $('batchSummary').innerHTML='<div class="notice" style="margin-top:20px">Месяцев · '+fs.length+'　Исправлено товаров · '+job.edits.size+'　Без магазина · '+empty.size+'　Заказов без ФИО · '+job.miss.filter(r=>!job.fixes.get(r.join('|'))).length+'</div><button class="gold wide" '+(empty.size?'disabled':'')+' onclick="saveBatch()">Подтвердить и загрузить · '+fs.length+'</button>'
+}
+async function saveBatch(){
+ if(working||!job?.ready)return
+ let fs=activeFiles(),replace=fs.filter(f=>f.action==='replace').map(f=>period(f.m))
+ if(!confirm('Записать месяцев — '+fs.length+'?'+(replace.length?' Полная замена с удалением отсутствующих строк — '+replace.join(', '):'')+' Изменения справочников влияют на историю.'))return
+ let session=token;working=true;$('batch').inert=true;let done=[]
+ try{
+ for(let [i,f] of fs.entries()){
+ if(token!==session)return
+ progressBatch('Запись '+(i+1)+' из '+fs.length+' · '+period(f.m),i,fs.length)
+ let res=await api('batchSave',{m:f.m,rows:await getRows(f.file),action:f.action,ver:job.ver,stamp:f.z.stamp,assign:peopleFor(f).map(p=>[p,effective(p,f.m)]),categories:f.products.filter(t=>job.edits.has(t)).map(t=>[t,job.edits.get(t)]),fix:f.missing.map(id=>[id,job.fixes.get(f.m+'|'+id)]).filter(a=>a[1])})
+ job.ver=res.ver;f.done=true;done.push(period(f.m)+' · '+num(res.n))
+ $('saveResult').innerHTML='<p class="ok">'+done.join('<br>')+'</p>'
+ }
+ job=null;page=0;who=focusStore='';await load({a:fs.at(-1).m,b:fs.at(-2)?.m||data.a,shop:'',span:'month'})
+ if($('root').querySelector('main'))$('root').querySelector('main').insertAdjacentHTML('afterbegin','<details class="notice"><summary>Загружено месяцев · '+done.length+'</summary>'+done.join('<br>')+'</details>')
+ }catch(e){
+ if(job&&session===token){
+ for(let f of fs)if(f.done)f.pick=false
+ job.ready=false;showFiles();$('meter').innerHTML='<div class="notice"><b>Запись остановлена</b><p>'+esc(e.message)+'</p>Подтверждённые месяцы · '+(done.join(', ')||'нет')+'<p>Они сняты с выбора. Повторите сверку остальных, включая последний запрос. Проверьте назначения и правки заново.</p></div>'
+ }
+ fail(e)
+ }finally{working=false;if($('batch'))$('batch').inert=false}
+}
+window.addEventListener?.('beforeunload',e=>{if(working){e.preventDefault();e.returnValue=''}})
+window.addEventListener?.('paste',e=>{if(page===4&&adminView()&&e.clipboardData?.files?.length){e.preventDefault();chooseBatch(e.clipboardData.files)}})
+function example(m){
+ check_(['2026-03','2026-04'].includes(m)&&!data.list.some(t=>!['2026-03','2026-04'].includes(t)),'Используйте март или апрель 2026 в отдельном тестовом проекте')
+ let a='Иванов Алексей Сергеевич',b='Петров Андрей Павлович',order=i=>'Заказ покупателя 00'+i+' от 1'+(i-1)+'.'+m.slice(5)+'.2026 10:00:00'
+ return [['Линолеум тест 1',2,2000],[a,1,1000],[order(1),1,1000],[b,1,1000],[order(2),1,1000],['Плинтус тест 1',1,200],[a,1,200],[order(1),1,200]]
+}
+async function readRaw(download=false){try{
+ let m=$('rawMonth').value;msg('Загружаем…',0);let r=await api('raw',{m}),h=['Заказ','Дата','Продавец','Товар','Количество','Сумма'];msg('')
+ if(download){let csv=[h,...r].map(a=>a.map(v=>'"'+String(v).replace(/^[\s]*[=+@-]/,c=>typeof v==='number'?c:"'"+c).replace(/"/g,'""')+'"').join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download=m+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
+ $('raw').innerHTML='<p>Первые 150 из '+r.length+'</p>'+table(h,r.slice(0,150).map(a=>a.map(esc)))
+ }catch(e){fail(e)}}
+async function settings(){
+ try{let s=await api('settings');setting=s;if(!$('panel'))return
+ if(page===6){
+ $('panel').innerHTML=box('Учётные записи','<p>Пароль от 12 символов. Смена пароля и блокировка завершают действующие сеансы.</p>'+table(['Кабинет','Статус','Входы','Последний вход','Управление'],s.access.map(([n,set,lock,count,last],j)=>[esc(n),lock?'Заблокирован':set?'Активен':'Не настроен',count,last?new Date(last).toLocaleString('ru-RU'):'—','<button onclick="changePass('+j+')">Пароль</button> <button onclick="access('+j+',null,null)">Завершить сеансы</button> '+(j?'<button onclick="access('+j+',null,'+!lock+')">'+(lock?'Открыть':'Блокировать')+'</button>':'')]))+'<div id="newPass"></div>')+box('Журнал · последние 80 событий',table(['Дата','Кабинет','Событие'],s.journal.map(a=>a.map(esc))));return}
+ $('panel').innerHTML=box('Назначения и переводы','<p>Для перевода выберите точное ФИО и первый месяц работы в новом магазине.</p><div class="row"><input list="names" id="employee" placeholder="ФИО"><datalist id="names">'+opts([...new Set(s.staff.map(r=>r[0]))])+'</datalist><input type="month" id="since" value="'+data.a+'"><select id="branch">'+opts(shops)+'</select><button onclick="addSetting(0)">Сохранить</button></div>'+table(['Продавец','С месяца','Магазин'],s.staff.map(a=>a.map(esc))))+box('Справочник товаров','<p>Точное название из 1С имеет приоритет над автоматической категорией. Правило применяется ко всей истории.</p><div class="row"><input id="item" placeholder="Точное название"><select id="kind">'+opts(cats)+'</select><button onclick="addSetting(1)">Запомнить</button></div>'+table(['Товар','Категория'],s.dict.map(a=>['<div class="wrap">'+esc(a[0])+'</div>',esc(a[1])])))+box('Связки и веса','<p>Показатели без базы исключаются. Остальные веса нормируются автоматически.</p><div class="row"><select id="base">'+opts([...cats,'Винил','Покрытия'])+'</select><select id="extra">'+opts(cats.slice(7,19))+'</select><input id="weight" type="number" value="5" min="0"><button onclick="addSetting(2)">Добавить или изменить вес</button></div>'+table(['Основа','Доп','Вес'],s.rr.map(a=>a.map(esc))))
+ }catch(e){fail(e)}
+}
+async function addSetting(n){try{
+ let field=['staff','dict','rr'][n],rows=setting[field].slice(),r=[['employee','since','branch'],['item','kind'],['base','extra','weight']][n].map(k=>$(k).value.trim());check_(r.every(Boolean),'Заполните все поля')
+ let j=rows.findIndex(x=>x[0]===r[0]&&(n===1||x[1]===r[1]));if(j<0)rows.push(r);else rows[j]=r
+ msg('Сохраняем…',0);await api('config',{field,rows,version:setting.version});await load()
+ }catch(e){fail(e)}}
+function changePass(j){$('newPass').innerHTML='<h3>'+esc(setting.access[j][0])+'</h3><input id="newKey" type="password" placeholder="Новый пароль"><button onclick="setPass('+j+')">Сохранить</button>';$('newKey').focus()}
+async function setPass(j){try{let key=await derive(j,$('newKey').value);await access(j,key,false)}catch(e){fail(e)}}
+async function access(j,key,block){if(!confirm('Изменить доступ и завершить сеансы · '+setting.access[j][0]+'?'))return;try{await api('access',{j,key,block});if(!j)exitApp();else await settings()}catch(e){fail(e)}}
+async function start(){
+ if(DEMO)return load()
+ token=read(sessionKey());if(token){await load();if(!data&&token){save(sessionKey(),'');token='';await authScreen()}}else await authScreen()
+ clearInterval(window.gpClock);window.gpClock=setInterval(async()=>{if(!working&&!document.hidden&&token&&data)try{let rev=await api('poll');if(data&&rev!==data.rev){if(page<4)await load();else msg('Данные изменились. Откройте раздел повторно перед записью.')}}catch(e){fail(e)}},30000)
+}
+launch().catch(fail)
+</script></body></html>
