@@ -189,7 +189,7 @@ async function watch41(){
  try{
  let rev=await api('poll')
  if(data&&rev!==data.rev){
- if(page<4){let f=document.querySelector('iframe')?.contentWindow;if(f?.safePoll?.()){f.notify41?.();await f.refresh()};else f?.notify41?.()}
+ if(page<4){let f=document.querySelector('iframe')?.contentWindow;if(f?.safePoll?.()){f.notify41?.();await f.refresh()}else f?.notify41?.()}
  else msg('Данные изменились. Обновите перед записью.')
  }
  }catch(e){fail(e)}
